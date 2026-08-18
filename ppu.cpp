@@ -1,5 +1,7 @@
 #include "ppu.h"
 
+#include <iostream>
+
 void PPU::setLcdc(const uint8_t value) {
     lcdc = value;
 }
@@ -70,4 +72,47 @@ void PPU::setPixel(const int x, const int y, const uint8_t colorIndex) {
 void PPU::render(sf::RenderWindow &window) {
     texture.update(pixelBuffer.data());
     window.draw(sprite);
+}
+
+void PPU::oamScan() {
+    uint8_t sprites = 0;
+    // scan max 10 objs
+    for (uint8_t i = 0; i < 40; i++) {
+        const uint8_t index = i * 4;
+
+        if (const uint8_t y_byte = oam[index]; (ly + 16 >= y_byte) && (ly + 16 < y_byte + getSpriteHeight())) {
+            OAMEntry entry{};
+            entry.y_byte = y_byte;
+            entry.x_byte = oam[index + 1];
+            entry.tile = oam[index + 2];
+            const uint8_t attrs = oam[index + 3];
+            entry.priority = (attrs & (1 << 7)) != 0;
+            entry.flip_y = (attrs & (1 << 6)) != 0;
+            entry.flip_x = (attrs & (1 << 5)) != 0;
+            entry.palette = (attrs & (1 << 4)) != 0;
+            oam_buffer[sprites++] = entry;
+            if (sprites == 10) break;
+        }
+    }
+
+    sprite_count = sprites;
+}
+
+void PPU::step(uint16_t cpu_cycles) {
+    if (!isLcdEnabled()) return;
+    cycles += cpu_cycles;
+
+    switch (state) {
+        case MODE_2_OAM_SCAN: {
+            if (cpu_cycles >= 80) {
+                cpu_cycles -= 80;
+                oamScan();
+                state = MODE_3_DRAWING;
+            }
+            break;
+        }
+
+        case MODE_3_DRAWING: {
+        }
+    }
 }

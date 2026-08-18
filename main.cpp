@@ -19,6 +19,7 @@ int main() {
             }
         }
         emulator.step();
+        emulator.handleHalt();
     }
 
     return 0;

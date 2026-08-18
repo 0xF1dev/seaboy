@@ -24,17 +24,37 @@ private:
     std::vector<uint8_t> cartridge;
 
     bool ime{};
+    bool halt{};
+    uint8_t ie_reg{};
+    uint8_t if_reg{};
+
+    bool halt_bug{};
+    bool trigger{};
+    uint16_t temp_pc{};
 
     uint8_t hram[127]{};
     uint8_t wram[8192]{};
     uint8_t vram[8192]{};
 
+    uint16_t clock{};
+
     PPU ppu;
+
+    uint8_t sb{}; // serial data
+    uint8_t sc{}; // serial control
+
+    // timer regs
+    uint8_t tac{};
+    uint8_t tma{};
+    uint8_t tima{};
+    uint8_t div{};
 
     static bool notImplemented(const std::string& val) {
         std::cerr << "Not implemented: " << val << std::endl;
         return false;
     }
+
+    uint8_t stepInstr();
 
     void add(uint8_t val);
     void adc(uint8_t val);
@@ -50,7 +70,7 @@ public:
 
     bool loadCartridge(const std::string &path);
 
-    uint8_t step();
+    void step();
 
     [[nodiscard]] uint8_t read(uint16_t addr) const;
 
@@ -70,6 +90,15 @@ public:
     [[nodiscard]] bool getN() const { return (reg_f & 0b01000000) != 0; }
     [[nodiscard]] bool getH() const { return (reg_f & 0b00100000) != 0; }
     [[nodiscard]] bool getC() const { return (reg_f & 0b00010000) != 0; }
+
+    void handleHalt() {
+        if (trigger) {
+            pc = temp_pc;
+            trigger = false;
+        }
+    }
+
+    void interrupt(const uint8_t bit) { if_reg |= (1 << bit); }
 
     std::string title;
 };
