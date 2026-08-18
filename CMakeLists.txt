@@ -19,7 +19,9 @@ add_executable(seaboy main.cpp
         emulator.cpp
         emulator.h
         emulator.cpp
-        bus.cpp)
+        bus.cpp
+        ppu.h
+        ppu.cpp)
 target_compile_features(seaboy PRIVATE cxx_std_20)
 target_link_libraries(seaboy PRIVATE SFML::Graphics)
 

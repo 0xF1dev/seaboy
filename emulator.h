@@ -6,12 +6,7 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
-constexpr sf::Color Palette[4] = {
-    sf::Color(155, 188, 15),
-    sf::Color(139, 172, 15),
-    sf::Color(48,  98,  48),
-    sf::Color(15,  56,  15)
-};
+#include "ppu.h"
 
 class Emulator {
 private:
@@ -35,9 +30,7 @@ private:
     uint8_t vram[8192];
     uint8_t oam[160];
 
-    bool lcd_enabled;
-    bool vram_locked;
-    bool oam_locked;
+    PPU ppu;
 
     static bool notImplemented(std::string val) {
         std::cerr << "Not implemented: " << val << std::endl;
@@ -53,15 +46,8 @@ private:
     void or_instr(uint8_t val);
     void cp(uint8_t val);
 
-    std::array<uint8_t, 160 * 144 * 4> pixelBuffer{};
-    sf::Texture texture{sf::Vector2u{160, 144}};
-    sf::Sprite sprite{texture};
-
 public:
-    Emulator() {
-        texture.setSmooth(false);
-        sprite.setScale({4, 4});
-    };
+    Emulator() = default;
 
     bool loadCartridge(const std::string &path);
 
@@ -87,21 +73,6 @@ public:
     [[nodiscard]] bool get_c() const { return (reg_f & 0b00010000) != 0; }
 
     std::string title;
-
-    void set_pixel(int x, int y, uint8_t colorIndex) {
-        int index = (y * 160 + x) * 4;
-        sf::Color color = Palette[colorIndex & 0x03];
-        
-        pixelBuffer[index + 0] = color.r;
-        pixelBuffer[index + 1] = color.g;
-        pixelBuffer[index + 2] = color.b;
-        pixelBuffer[index + 3] = 255;
-    }
-
-    void render(sf::RenderWindow& window) {
-        texture.update(pixelBuffer.data());
-        window.draw(sprite);
-    }
 };
 
 #endif //SEABOY_EMULATOR_H
