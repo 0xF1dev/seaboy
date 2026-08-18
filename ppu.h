@@ -69,6 +69,8 @@ public:
 
     bool isOamLocked() const;
 
+    void writeToOam(uint16_t addr, uint8_t value);
+
     void setPixel(int x, int y, uint8_t colorIndex);
 
     void render(sf::RenderWindow& window);

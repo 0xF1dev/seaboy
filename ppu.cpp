@@ -44,6 +44,12 @@ bool PPU::isOamLocked() const {
     return (!isLcdEnabled() || (state != MODE_3_DRAWING && state != MODE_2_OAM_SCAN));
 }
 
+void PPU::writeToOam(const uint16_t addr, const uint8_t value) {
+    if (!isOamLocked()) {
+        oam[addr - 0xFE00] = value;
+    }
+}
+
 void PPU::setPixel(const int x, const int y, const uint8_t colorIndex) {
     const int index = (y * 160 + x) * 4;
     const sf::Color color = Palette[colorIndex & 0x03];

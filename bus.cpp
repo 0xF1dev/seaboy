@@ -27,18 +27,12 @@ void Emulator::write(const uint16_t addr, const uint8_t value) {
         vram[addr - 0x8000] = value;
     } else if (addr >= 0xC000 && addr <= 0xDFFF) {
         wram[addr - 0xC000] = value;
-    } else if (addr >= 0xFE00 && addr <= 0xFE9F && !ppu.isOamLocked()) {
-        oam[addr - 0xFE00] = value;
+    } else if (addr >= 0xFE00 && addr <= 0xFE9F) {
+        ppu.writeToOam(addr, value);
     } else if (addr == 0xFF01) {
         std::cout << value << std::endl;
     } else if (addr == 0xFF40) {
-        lcdc = value;
-
-        if (lcdc & 0b01000000) {
-            std::copy(vram + 1024, vram + 2047, tilemap);
-        } else {
-            std::copy(vram + 0, vram + 1023, tilemap);
-        }
+        ppu.setLcdc(value);
     } else if (addr >= 0xFF80 && addr <= 0xFFFE) {
         hram[addr - 0xFF80] = value;
     } else {
