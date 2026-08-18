@@ -6,13 +6,12 @@ uint8_t Emulator::read(const uint16_t addr) const {
     if (addr < 0x8000) {
         return cartridge[addr];
     } else if (addr >= 0x8000 && addr <= 0x9FFF) {
-        if (vram_locked) return 0xFF;
+        if (ppu.isVramLocked()) return 0xFF;
         return vram[addr - 0x8000];
     } else if (addr >= 0xC000 && addr <= 0xDFFF) {
         return wram[addr - 0xC000];
     } else if (addr >= 0xFE00 && addr <= 0xFE9F) {
-        if (oam_locked) return 0xFF;
-        return oam[addr - 0xFE00];
+        return ppu.readOam(addr);
     } else if (addr >= 0xFF80 && addr <= 0xFFFE) {
         return hram[addr - 0xFF80];
     }

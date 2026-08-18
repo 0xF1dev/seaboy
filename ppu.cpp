@@ -50,6 +50,13 @@ void PPU::writeToOam(const uint16_t addr, const uint8_t value) {
     }
 }
 
+uint8_t PPU::readOam(const uint16_t addr) const {
+    if (!isOamLocked()) {
+        return oam[addr - 0xFE00];
+    }
+    return 0xFF;
+}
+
 void PPU::setPixel(const int x, const int y, const uint8_t colorIndex) {
     const int index = (y * 160 + x) * 4;
     const sf::Color color = Palette[colorIndex & 0x03];
