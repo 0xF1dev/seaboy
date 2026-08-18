@@ -102,7 +102,7 @@ uint8_t Emulator::step()
     // LD [BC], A
     case 0x02:
     {
-        write(get_bc(), reg_a);
+        write(getBc(), reg_a);
         pc++;
         return 8;
     }
@@ -110,7 +110,7 @@ uint8_t Emulator::step()
     // INC BC
     case 0x03:
     {
-        uint16_t bc = get_bc();
+        uint16_t bc = getBc();
         bc++;
         reg_b = (bc >> 8) & 0xFF;
         reg_c = bc & 0xFF;
@@ -179,8 +179,8 @@ uint8_t Emulator::step()
     // ADD HL, BC
     case 0x09:
     {
-        const uint16_t old_hl = get_hl();
-        const uint16_t old_bc = get_bc();
+        const uint16_t old_hl = getHl();
+        const uint16_t old_bc = getBc();
 
         const uint32_t result = static_cast<uint32_t>(old_hl) + static_cast<uint32_t>(old_bc);
 
@@ -194,7 +194,7 @@ uint8_t Emulator::step()
     // LD A, [BC]
     case 0x0A:
     {
-        reg_a = read(get_bc());
+        reg_a = read(getBc());
         pc++;
         return 8;
     }
@@ -202,7 +202,7 @@ uint8_t Emulator::step()
     // DEC BC
     case 0x0B:
     {
-        uint16_t bc = get_bc();
+        uint16_t bc = getBc();
         bc--;
         reg_b = (bc >> 8) & 0xFF;
         reg_c = bc & 0xFF;
@@ -276,7 +276,7 @@ uint8_t Emulator::step()
     // LD [DE], A
     case 0x12:
     {
-        write(get_de(), reg_a);
+        write(getDe(), reg_a);
         pc++;
         return 8;
     }
@@ -284,7 +284,7 @@ uint8_t Emulator::step()
     // INC DE
     case 0x13:
     {
-        uint16_t de = get_bc();
+        uint16_t de = getBc();
         de++;
         reg_d = (de >> 8) & 0xFF;
         reg_e = de & 0xFF;
@@ -350,8 +350,8 @@ uint8_t Emulator::step()
     // ADD HL, DE
     case 0x19:
     {
-        const uint16_t old_hl = get_hl();
-        const uint16_t old_de = get_de();
+        const uint16_t old_hl = getHl();
+        const uint16_t old_de = getDe();
 
         const uint32_t result = static_cast<uint32_t>(old_hl) + static_cast<uint32_t>(old_de);
 
@@ -365,7 +365,7 @@ uint8_t Emulator::step()
     // LD A, [DE]
     case 0x1A:
     {
-        reg_a = read(get_de());
+        reg_a = read(getDe());
         pc++;
         return 8;
     }
@@ -373,7 +373,7 @@ uint8_t Emulator::step()
     // DEC DE
     case 0x1B:
     {
-        uint16_t de = get_de();
+        uint16_t de = getDe();
         de--;
         reg_d = (de >> 8) & 0xFF;
         reg_e = de & 0xFF;
@@ -453,7 +453,7 @@ uint8_t Emulator::step()
     // LD [HL+], A
     case 0x22:
     {
-        uint16_t hl = get_hl();
+        uint16_t hl = getHl();
         write(hl, reg_a);
         hl++;
         reg_h = (hl >> 8) & 0xFF;
@@ -465,7 +465,7 @@ uint8_t Emulator::step()
     // INC HL
     case 0x23:
     {
-        uint16_t hl = get_hl();
+        uint16_t hl = getHl();
         hl++;
         reg_h = (hl >> 8) & 0xFF;
         reg_l = hl & 0xFF;
@@ -562,7 +562,7 @@ uint8_t Emulator::step()
     // ADD HL, HL
     case 0x29:
     {
-        const uint16_t old_hl = get_hl();
+        const uint16_t old_hl = getHl();
 
         const uint32_t result = static_cast<uint32_t>(old_hl) + static_cast<uint32_t>(old_hl);
 
@@ -576,7 +576,7 @@ uint8_t Emulator::step()
     // LD A, [HL+]
     case 0x2A:
     {
-        uint8_t hl = get_hl();
+        uint8_t hl = getHl();
         reg_a = read(hl);
         hl++;
         reg_h = (hl >> 8) & 0xFF;
@@ -588,7 +588,7 @@ uint8_t Emulator::step()
     // DEC HL
     case 0x2B:
     {
-        uint16_t hl = get_hl();
+        uint16_t hl = getHl();
         hl--;
         reg_h = (hl >> 8) & 0xFF;
         reg_l = hl & 0xFF;
@@ -666,7 +666,7 @@ uint8_t Emulator::step()
     // LD [HL-], A
     case 0x32:
     {
-        uint16_t hl = get_hl();
+        uint16_t hl = getHl();
         write(hl, reg_a);
         hl--;
         reg_h = (hl >> 8) & 0xFF;
@@ -686,9 +686,9 @@ uint8_t Emulator::step()
     // INC [HL]
     case 0x34:
     {
-        const uint8_t old = read(get_hl());
+        const uint8_t old = read(getHl());
         const uint8_t new_val = old + 1;
-        write(get_hl(), new_val);
+        write(getHl(), new_val);
 
         set_z(new_val == 0);
         set_n(false);
@@ -700,9 +700,9 @@ uint8_t Emulator::step()
     // DEC [HL]
     case 0x35:
     {
-        const uint8_t old = read(get_hl());
+        const uint8_t old = read(getHl());
         const uint8_t new_val = old + 1;
-        write(get_hl(), new_val);
+        write(getHl(), new_val);
 
         set_z(new_val == 0);
         set_n(true);
@@ -714,7 +714,7 @@ uint8_t Emulator::step()
     // LD [HL], n8
     case 0x36:
     {
-        write(get_hl(), read(pc + 1));
+        write(getHl(), read(pc + 1));
         pc += 2;
         return 12;
     }
@@ -744,7 +744,7 @@ uint8_t Emulator::step()
     // ADD HL, SP
     case 0x39:
     {
-        const uint16_t old_hl = get_hl();
+        const uint16_t old_hl = getHl();
 
         const uint32_t result = static_cast<uint32_t>(old_hl) + static_cast<uint32_t>(sp);
 
@@ -758,7 +758,7 @@ uint8_t Emulator::step()
     // LD A, [HL-]
     case 0x3A:
     {
-        uint8_t hl = get_hl();
+        uint8_t hl = getHl();
         reg_a = read(hl);
         hl--;
         reg_h = (hl >> 8) & 0xFF;
@@ -871,7 +871,7 @@ uint8_t Emulator::step()
     // LD B, [HL]
     case 0x46:
     {
-        reg_b = read(get_hl());
+        reg_b = read(getHl());
         pc++;
         return 8;
     }
@@ -936,7 +936,7 @@ uint8_t Emulator::step()
     // LD C, [HL]
     case 0x4E:
     {
-        reg_c = read(get_hl());
+        reg_c = read(getHl());
         pc++;
         return 8;
     }
@@ -1001,7 +1001,7 @@ uint8_t Emulator::step()
     // LD D, [HL]
     case 0x56:
     {
-        reg_d = read(get_hl());
+        reg_d = read(getHl());
         pc++;
         return 8;
     }
@@ -1066,7 +1066,7 @@ uint8_t Emulator::step()
     // LD E, [HL]
     case 0x5E:
     {
-        reg_e = read(get_hl());
+        reg_e = read(getHl());
         pc++;
         return 8;
     }
@@ -1131,7 +1131,7 @@ uint8_t Emulator::step()
     // LD H, [HL]
     case 0x66:
     {
-        reg_h = read(get_hl());
+        reg_h = read(getHl());
         pc++;
         return 8;
     }
@@ -1196,7 +1196,7 @@ uint8_t Emulator::step()
     // LD L, [HL]
     case 0x6E:
     {
-        reg_l = read(get_hl());
+        reg_l = read(getHl());
         pc++;
         return 8;
     }
@@ -1212,7 +1212,7 @@ uint8_t Emulator::step()
     // LD [HL], B
     case 0x70:
     {
-        write(get_hl(), reg_b);
+        write(getHl(), reg_b);
         pc++;
         return 8;
     }
@@ -1220,7 +1220,7 @@ uint8_t Emulator::step()
     // LD [HL], C
     case 0x71:
     {
-        write(get_hl(), reg_c);
+        write(getHl(), reg_c);
         pc++;
         return 8;
     }
@@ -1228,7 +1228,7 @@ uint8_t Emulator::step()
     // LD [HL], D
     case 0x72:
     {
-        write(get_hl(), reg_d);
+        write(getHl(), reg_d);
         pc++;
         return 8;
     }
@@ -1236,7 +1236,7 @@ uint8_t Emulator::step()
     // LD [HL], E
     case 0x73:
     {
-        write(get_hl(), reg_e);
+        write(getHl(), reg_e);
         pc++;
         return 8;
     }
@@ -1244,7 +1244,7 @@ uint8_t Emulator::step()
     // LD [HL], H
     case 0x74:
     {
-        write(get_hl(), reg_h);
+        write(getHl(), reg_h);
         pc++;
         return 8;
     }
@@ -1252,7 +1252,7 @@ uint8_t Emulator::step()
     // LD [HL], L
     case 0x75:
     {
-        write(get_hl(), reg_l);
+        write(getHl(), reg_l);
         pc++;
         return 8;
     }
@@ -1268,7 +1268,7 @@ uint8_t Emulator::step()
     // LD [HL], A
     case 0x77:
     {
-        write(get_hl(), reg_a);
+        write(getHl(), reg_a);
         pc++;
         return 8;
     }
@@ -1324,7 +1324,7 @@ uint8_t Emulator::step()
     // LD A, [HL]
     case 0x7E:
     {
-        reg_a = read(get_hl());
+        reg_a = read(getHl());
         pc++;
         return 8;
     }
@@ -1389,7 +1389,7 @@ uint8_t Emulator::step()
     // ADD A, [HL]
     case 0x86:
     {
-        add(read(get_hl()));
+        add(read(getHl()));
         pc++;
         return 8;
     }
@@ -1453,7 +1453,7 @@ uint8_t Emulator::step()
     // ADC A, [HL]
     case 0x8E:
     {
-        adc(read(get_hl()));
+        adc(read(getHl()));
         pc++;
         return 8;
     }
@@ -1517,7 +1517,7 @@ uint8_t Emulator::step()
     // SUB A, [HL]
     case 0x96:
     {
-        sub(read(get_hl()));
+        sub(read(getHl()));
         pc++;
         return 8;
     }
@@ -1581,7 +1581,7 @@ uint8_t Emulator::step()
     // SBC A, [HL]
     case 0x9E:
     {
-        sbc(read(get_hl()));
+        sbc(read(getHl()));
         pc++;
         return 8;
     }
@@ -1645,7 +1645,7 @@ uint8_t Emulator::step()
     // AND A, [HL]
     case 0xA6:
     {
-        and_instr(read(get_hl()));
+        and_instr(read(getHl()));
         pc++;
         return 8;
     }
@@ -1709,7 +1709,7 @@ uint8_t Emulator::step()
     // XOR A, [HL]
     case 0xAE:
     {
-        xor_instr(read(get_hl()));
+        xor_instr(read(getHl()));
         pc++;
         return 8;
     }
@@ -1773,7 +1773,7 @@ uint8_t Emulator::step()
     // OR A, [HL]
     case 0xB6:
     {
-        or_instr(read(get_hl()));
+        or_instr(read(getHl()));
         pc++;
         return 8;
     }
@@ -1837,7 +1837,7 @@ uint8_t Emulator::step()
     // CP A, [HL]
     case 0xBE:
     {
-        cp(read(get_hl()));
+        cp(read(getHl()));
         pc++;
         return 8;
     }
@@ -1925,9 +1925,9 @@ uint8_t Emulator::step()
     case 0xC5:
     {
         sp -= 1;
-        write(sp, (get_bc() >> 8) & 0xFF);
+        write(sp, (getBc() >> 8) & 0xFF);
         sp -= 1;
-        write(sp, get_bc() & 0xFF);
+        write(sp, getBc() & 0xFF);
         pc++;
         return 16;
     }
@@ -2118,9 +2118,9 @@ uint8_t Emulator::step()
     case 0xD5:
     {
         sp -= 1;
-        write(sp, (get_de() >> 8) & 0xFF);
+        write(sp, (getDe() >> 8) & 0xFF);
         sp -= 1;
-        write(sp, get_de() & 0xFF);
+        write(sp, getDe() & 0xFF);
         pc++;
         return 16;
     }
@@ -2263,9 +2263,9 @@ uint8_t Emulator::step()
     case 0xE5:
     {
         sp -= 1;
-        write(sp, (get_hl() >> 8) & 0xFF);
+        write(sp, (getHl() >> 8) & 0xFF);
         sp -= 1;
-        write(sp, get_hl() & 0xFF);
+        write(sp, getHl() & 0xFF);
         pc++;
         return 16;
     }
@@ -2306,7 +2306,7 @@ uint8_t Emulator::step()
     // JP HL
     case 0xE9:
     {
-        pc = get_hl();
+        pc = getHl();
         return 4;
     }
 
@@ -2387,9 +2387,9 @@ uint8_t Emulator::step()
     case 0xF5:
     {
         sp -= 1;
-        write(sp, (get_af() >> 8) & 0xFF);
+        write(sp, (getAf() >> 8) & 0xFF);
         sp -= 1;
-        write(sp, get_af() & 0xFF);
+        write(sp, getAf() & 0xFF);
         pc++;
         return 16;
     }
@@ -2433,7 +2433,7 @@ uint8_t Emulator::step()
 
     // LD SP, HL
     case 0xF9: {
-        sp = get_hl();
+        sp = getHl();
         pc++;
         return 8;
     }

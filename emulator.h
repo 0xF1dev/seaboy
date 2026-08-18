@@ -23,16 +23,15 @@ private:
     std::vector<uint8_t> stack;
     std::vector<uint8_t> cartridge;
 
-    bool ime;
+    bool ime{};
 
-    uint8_t hram[127];
-    uint8_t wram[8192];
-    uint8_t vram[8192];
-    uint8_t oam[160];
+    uint8_t hram[127]{};
+    uint8_t wram[8192]{};
+    uint8_t vram[8192]{};
 
     PPU ppu;
 
-    static bool notImplemented(std::string val) {
+    static bool notImplemented(const std::string& val) {
         std::cerr << "Not implemented: " << val << std::endl;
         return false;
     }
@@ -57,10 +56,10 @@ public:
 
     void write(uint16_t addr, uint8_t value);
 
-    [[nodiscard]] uint16_t get_bc() const { return (static_cast<uint16_t>(reg_b) << 8) | reg_c; }
-    [[nodiscard]] uint16_t get_de() const { return (static_cast<uint16_t>(reg_d) << 8) | reg_e; }
-    [[nodiscard]] uint16_t get_hl() const { return (static_cast<uint16_t>(reg_h) << 8) | reg_l; }
-    [[nodiscard]] uint16_t get_af() const { return (static_cast<uint16_t>(reg_a) << 8) | reg_f; }
+    [[nodiscard]] uint16_t getBc() const { return (static_cast<uint16_t>(reg_b) << 8) | reg_c; }
+    [[nodiscard]] uint16_t getDe() const { return (static_cast<uint16_t>(reg_d) << 8) | reg_e; }
+    [[nodiscard]] uint16_t getHl() const { return (static_cast<uint16_t>(reg_h) << 8) | reg_l; }
+    [[nodiscard]] uint16_t getAf() const { return (static_cast<uint16_t>(reg_a) << 8) | reg_f; }
 
     void set_z(const bool value) { if (value) { reg_f |= (1 << 7); } else { reg_f &= ~(0 << 7); } }
     void set_n(const bool value) { if (value) { reg_f |= (1 << 6); } else { reg_f &= ~(0 << 6); } }
