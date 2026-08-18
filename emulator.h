@@ -40,9 +40,9 @@ private:
     void adc(uint8_t val);
     void sub(uint8_t val);
     void sbc(uint8_t val);
-    void and_instr(uint8_t val);
-    void xor_instr(uint8_t val);
-    void or_instr(uint8_t val);
+    void andInstr(uint8_t val);
+    void xorInstr(uint8_t val);
+    void orInstr(uint8_t val);
     void cp(uint8_t val);
 
 public:
@@ -61,15 +61,15 @@ public:
     [[nodiscard]] uint16_t getHl() const { return (static_cast<uint16_t>(reg_h) << 8) | reg_l; }
     [[nodiscard]] uint16_t getAf() const { return (static_cast<uint16_t>(reg_a) << 8) | reg_f; }
 
-    void set_z(const bool value) { if (value) { reg_f |= (1 << 7); } else { reg_f &= ~(0 << 7); } }
-    void set_n(const bool value) { if (value) { reg_f |= (1 << 6); } else { reg_f &= ~(0 << 6); } }
-    void set_h(const bool value) { if (value) { reg_f |= (1 << 5); } else { reg_f &= ~(0 << 5); } }
-    void set_c(const bool value) { if (value) { reg_f |= (1 << 4); } else { reg_f &= ~(0 << 4); } }
+    void setZ(const bool value) { if (value) { reg_f |= (1 << 7); } else { reg_f &= ~(0 << 7); } }
+    void setN(const bool value) { if (value) { reg_f |= (1 << 6); } else { reg_f &= ~(0 << 6); } }
+    void setH(const bool value) { if (value) { reg_f |= (1 << 5); } else { reg_f &= ~(0 << 5); } }
+    void setC(const bool value) { if (value) { reg_f |= (1 << 4); } else { reg_f &= ~(0 << 4); } }
 
-    [[nodiscard]] bool get_z() const { return (reg_f & 0b10000000) != 0; }
-    [[nodiscard]] bool get_n() const { return (reg_f & 0b01000000) != 0; }
-    [[nodiscard]] bool get_h() const { return (reg_f & 0b00100000) != 0; }
-    [[nodiscard]] bool get_c() const { return (reg_f & 0b00010000) != 0; }
+    [[nodiscard]] bool getZ() const { return (reg_f & 0b10000000) != 0; }
+    [[nodiscard]] bool getN() const { return (reg_f & 0b01000000) != 0; }
+    [[nodiscard]] bool getH() const { return (reg_f & 0b00100000) != 0; }
+    [[nodiscard]] bool getC() const { return (reg_f & 0b00010000) != 0; }
 
     std::string title;
 };

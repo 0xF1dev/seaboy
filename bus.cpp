@@ -22,8 +22,10 @@ uint8_t Emulator::read(const uint16_t addr) const {
 void Emulator::write(const uint16_t addr, const uint8_t value) {
     if (addr < 0x8000) {
         cartridge[addr] = value;
-    } else if (addr >= 0x8000 && addr <= 0x9FFF && !ppu.isVramLocked()) {
-        vram[addr - 0x8000] = value;
+    } else if (addr >= 0x8000 && addr <= 0x9FFF) {
+        if (!ppu.isVramLocked()) {
+            vram[addr - 0x8000] = value;
+        }
     } else if (addr >= 0xC000 && addr <= 0xDFFF) {
         wram[addr - 0xC000] = value;
     } else if (addr >= 0xFE00 && addr <= 0xFE9F) {

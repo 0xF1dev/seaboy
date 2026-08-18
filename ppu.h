@@ -40,7 +40,7 @@ private:
     sf::Texture texture{sf::Vector2u{160, 144}};
     sf::Sprite sprite{texture};
 public:
-    PPU() {
+    PPU() : state(MODE_2_OAM_SCAN) {
         texture.setSmooth(false);
         sprite.setScale({4, 4});
     }
